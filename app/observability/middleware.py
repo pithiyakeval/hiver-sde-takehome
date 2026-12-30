@@ -14,7 +14,7 @@ logger = logging.getLogger("app.request")
 
 
 _CASE_ROUTE_PATTERN = re.compile(
-    r"^/api/v1/support/cases/[^/]+(?:/(events))?$"
+    r"^/api/v1/support/cases/[^/]+(?:/(events|messages|turns|reply|draft|approve|escalate|resolve))?$"
 )
 
 
@@ -30,10 +30,13 @@ def _get_metric_path(request: Request) -> str:
     match = _CASE_ROUTE_PATTERN.match(path)
 
     if match:
-        if match.group(1) == "events":
-            return "/api/v1/support/cases/{case_id}/events"
+        if match.group(1):
+            return f"/api/v1/support/cases/{{case_id}}/{match.group(1)}"
 
         return "/api/v1/support/cases/{case_id}"
+
+    if path.startswith("/api/v1/support/progress/"):
+        return "/api/v1/support/progress/{request_key}"
 
     return path
 

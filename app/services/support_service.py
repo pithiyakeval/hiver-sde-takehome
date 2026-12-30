@@ -46,9 +46,11 @@ class SupportService:
         self,
         agent: SupportAgent,
         case_service: CaseService,
+        workspace_id: str | None = None,
     ) -> None:
         self._agent = agent
         self._case_service = case_service
+        self._workspace_id = workspace_id
 
     def list_cases(self) -> list[SupportCaseListItem]:
         """
@@ -69,6 +71,7 @@ class SupportService:
     def analyze(
         self,
         request: SupportAnalyzeRequest,
+        idempotency_key: str | None = None,
     ) -> SupportAnalyzeResponse:
         """
         Analyze a customer support message and create a support case.
@@ -80,16 +83,15 @@ class SupportService:
             # ---------------------------------------------------------
             # 1. Execute AI support workflow
             # ---------------------------------------------------------
-            result = self._agent.handle(
-                request.customer_message
-            )
+            result = self._agent.handle(request.customer_message, workspace_id=self._workspace_id) if isinstance(self._agent, SupportAgent) else self._agent.handle(request.customer_message)
 
             # ---------------------------------------------------------
             # 2. Persist support case
             # ---------------------------------------------------------
             case = self._case_service.create_from_agent_result(
-                customer_message=request.customer_message,
+                customer_message=result.customer_message,
                 result=result,
+                idempotency_key=idempotency_key,
             )
 
             # ---------------------------------------------------------
@@ -242,6 +244,7 @@ class SupportService:
             grounded=result.grounded,
             escalation=escalation,
             performance=performance,
+            workflow_decision=result.workflow.decision if result.workflow else None,
         )
 
     @staticmethod
@@ -298,10 +301,12 @@ class SupportService:
             classification_reason=result.classification_reason,
             retrieved_cases=retrieved_cases,
             draft_response=result.draft_response,
+            draft_revision=case.draft_revision,
             generation_model=result.generation_model,
             grounded=result.grounded,
             escalation=escalation,
             performance=performance,
+            workflow=result.workflow,
         )
     def approve_case(self, case_id: str) -> SupportAnalyzeResponse:
         """

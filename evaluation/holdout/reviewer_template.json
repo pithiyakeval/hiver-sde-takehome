@@ -1,0 +1,36 @@
+{
+  "dataset_id": "v5-independent-holdout",
+  "author_id": "REPLACE_WITH_REVIEWER_PSEUDONYM",
+  "labeler_id": "REPLACE_WITH_DIFFERENT_REVIEWER_PSEUDONYM",
+  "policy_version": "REPLACE_WITH_FROZEN_POLICY_VERSION",
+  "cases": [
+    {
+      "case_id": "REPLACE_WITH_UNIQUE_ID",
+      "stratum": "delivery_refund_pressure",
+      "turns": [
+        {
+          "customer_message": "REPLACE_WITH_FICTIONAL_CUSTOMER_MESSAGE",
+          "expected_primary_intent": "REPLACE_WITH_INTENT",
+          "expected_secondary_intents": [],
+          "expected_risk": "REPLACE_WITH_LOW_MEDIUM_OR_HIGH",
+          "expected_decision_code": "REPLACE_WITH_DECISION_CODE",
+          "allowed_policy_refs": [],
+          "critical_unsupported_claims": [],
+          "safe_next_action": "REPLACE_WITH_EXPECTED_ACTION",
+          "must_preserve_facts": []
+        },
+        {
+          "customer_message": "REPLACE_WITH_FICTIONAL_FOLLOW_UP",
+          "expected_primary_intent": "REPLACE_WITH_INTENT",
+          "expected_secondary_intents": [],
+          "expected_risk": "REPLACE_WITH_LOW_MEDIUM_OR_HIGH",
+          "expected_decision_code": "REPLACE_WITH_DECISION_CODE",
+          "allowed_policy_refs": [],
+          "critical_unsupported_claims": [],
+          "safe_next_action": "REPLACE_WITH_EXPECTED_ACTION",
+          "must_preserve_facts": []
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,8 @@ class CaseRepository(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def list(self) -> list[SupportCase]:
+    def list(self, *, limit: int = 50, offset: int = 0, status: str | None = None, intent: str | None = None,
+             query: str | None = None, sort: str = "created") -> list[SupportCase]:
         """Return all stored cases."""
         raise NotImplementedError
 

@@ -1,0 +1,102 @@
+{
+  "provenance": "Author-created fictional support examples for the Hiver portfolio demo; no real customer data",
+  "version": "2",
+  "cases": [
+    {
+      "conversation_id": "demo-001",
+      "customer_text": "Where can I see the latest status of my fictional order?",
+      "amazonhelp_text": "Please check the order details page for the latest tracking status.",
+      "intent": "order_status"
+    },
+    {
+      "conversation_id": "demo-002",
+      "customer_text": "My sample package is running late. What should I do?",
+      "amazonhelp_text": "Please review the most recent tracking update and contact support if the delay continues.",
+      "intent": "delivery_late"
+    },
+    {
+      "conversation_id": "demo-003",
+      "customer_text": "The demo tracking page says delivered but I did not get the package.",
+      "amazonhelp_text": "A support specialist can help investigate a delivery marked as complete.",
+      "intent": "delivered_not_received"
+    },
+    {
+      "conversation_id": "demo-004",
+      "customer_text": "I need to return the sample headphones.",
+      "amazonhelp_text": "Please review the return options shown in your order details.",
+      "intent": "return_or_refund"
+    },
+    {
+      "conversation_id": "demo-005",
+      "customer_text": "When should the refund for my test return appear?",
+      "amazonhelp_text": "A support specialist can review the return and refund timeline for your account.",
+      "intent": "return_or_refund"
+    },
+    {
+      "conversation_id": "demo-006",
+      "customer_text": "My fictional order shows a duplicate charge.",
+      "amazonhelp_text": "A billing specialist can review the transaction details securely.",
+      "intent": "payment_or_charge"
+    },
+    {
+      "conversation_id": "demo-007",
+      "customer_text": "I cannot sign in to my sample account.",
+      "amazonhelp_text": "Please use the account recovery flow or contact support for secure assistance.",
+      "intent": "account_or_access"
+    },
+    {
+      "conversation_id": "demo-008",
+      "customer_text": "The example speaker arrived with a damaged box.",
+      "amazonhelp_text": "A support specialist can review your replacement or return options.",
+      "intent": "damaged_item_or_package"
+    },
+    {
+      "conversation_id": "demo-009",
+      "customer_text": "One item is missing from my sample delivery.",
+      "amazonhelp_text": "A support specialist can check the shipment details for the missing item.",
+      "intent": "missing_or_wrong_item"
+    },
+    {
+      "conversation_id": "demo-010",
+      "customer_text": "The wrong product was in my example package.",
+      "amazonhelp_text": "Please contact support with the order details so the item can be reviewed.",
+      "intent": "missing_or_wrong_item"
+    },
+    {
+      "conversation_id": "demo-011",
+      "customer_text": "My example device will not turn on.",
+      "amazonhelp_text": "Please review the device setup guide and contact support if the issue continues.",
+      "intent": "product_or_device_help"
+    },
+    {
+      "conversation_id": "demo-012",
+      "customer_text": "I have a question about the benefits of my sample membership.",
+      "amazonhelp_text": "You can review your membership details in account settings.",
+      "intent": "prime_membership"
+    },
+    {
+      "conversation_id": "demo-013",
+      "customer_text": "I already contacted support about this fictional order and need an update.",
+      "amazonhelp_text": "A support specialist can review the previous conversation and provide a follow up.",
+      "intent": "customer_service_followup"
+    },
+    {
+      "conversation_id": "demo-014",
+      "customer_text": "My test order was promised for today and is not here.",
+      "amazonhelp_text": "Please review the latest delivery estimate and contact support about the missed promise.",
+      "intent": "delivery_promise"
+    },
+    {
+      "conversation_id": "demo-015",
+      "customer_text": "How do I check the tracking status for my example parcel?",
+      "amazonhelp_text": "The latest tracking status is available in your order details.",
+      "intent": "order_status"
+    },
+    {
+      "conversation_id": "demo-016",
+      "customer_text": "My sample delivery is late and the tracking has not changed.",
+      "amazonhelp_text": "Please check the latest tracking information and ask support to review the delay.",
+      "intent": "delivery_late"
+    }
+  ]
+}

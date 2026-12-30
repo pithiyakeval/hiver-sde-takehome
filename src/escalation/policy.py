@@ -24,6 +24,7 @@ class EscalationPolicy:
         intent_confidence: float,
         retrieval_similarities: list[float],
         customer_message: str = "",
+        has_approved_policy: bool = False,
     ) -> EscalationDecision:
 
         text = customer_message.lower()
@@ -42,14 +43,15 @@ class EscalationPolicy:
                 "low_confidence",
             )
 
-        if not retrieval_similarities:
+        # Approved policy is stronger support than a similar past conversation.
+        if not retrieval_similarities and not has_approved_policy:
             return EscalationDecision(
                 True,
                 "No historical resolution evidence was retrieved.",
                 "no_retrieval_evidence",
             )
 
-        if max(retrieval_similarities) < self.retrieval_similarity_threshold:
+        if not has_approved_policy and max(retrieval_similarities) < self.retrieval_similarity_threshold:
             return EscalationDecision(
                 True,
                 "Retrieved historical examples are not sufficiently similar to the customer request.",
@@ -84,6 +86,13 @@ class EscalationPolicy:
                 "long_pending_refund",
             )
 
+        if intent in {"account_or_access", "payment_or_charge", "return_or_refund"}:
+            return EscalationDecision(
+                True,
+                "Account or financial request requires human verification.",
+                "sensitive_intent",
+            )
+
         return EscalationDecision(
             False,
             "Intent confidence, historical evidence, and escalation risk signals meet the configured policy.",
@@ -100,11 +109,12 @@ class EscalationPolicy:
             "fraud",
             "stolen card",
             "card not mine",
-            "emi",
             "charged",
         ]
 
-        return any(signal in text for signal in signals)
+        # "emi" needs word boundaries: a bare substring also matches "premium".
+        return any(signal in text for signal in signals) or bool(re.search(r"\bemi\b", text))
+
     @staticmethod
     def _contains_repeated_unresolved_signal(text: str) -> bool:
         patterns = [
@@ -118,6 +128,9 @@ class EscalationPolicy:
             r"\bfor months?\b",
             r"\bfor a year\b",
             r"\byear now\b",
+            r"\b(?:second|third|fourth|fifth|\d+(?:nd|rd|th)) time\b",
+            r"\b(?:nobody|no one|no-one) (?:has |have )?(?:replied|responded|answered|called|helped)\b",
+            r"\bkeep (?:contacting|calling|asking|writing)\b",
         ]
         return any(re.search(pattern, text) for pattern in patterns)
 

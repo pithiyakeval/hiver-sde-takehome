@@ -1,0 +1,15 @@
+{
+  "kind": "synthetic_fictional_fixture",
+  "version": "2",
+  "provenance": "Author-created fictional support examples for the Hiver portfolio demo; no real customer data",
+  "source": "demo/synthetic_cases.json",
+  "source_sha256": "cce4ccbc399b9973e0cb2eb893c4d14a6d97130e83a124b272d7e6293861a688",
+  "output": "demo/synthetic_retrieval.csv",
+  "output_sha256": "61525bdf15bac21b3f17251b8c276dbc4fad0081c18e52047ff260a0445afc1a",
+  "row_count": 16,
+  "schema": [
+    "conversation_id",
+    "customer_text",
+    "amazonhelp_text"
+  ]
+}

@@ -17,10 +17,10 @@ class SqlAlchemyUnitOfWork(UnitOfWork):
     a single transaction boundary for related operations.
     """
 
-    def __init__(self, session: Session) -> None:
+    def __init__(self, session: Session, workspace_id: str = "demo") -> None:
         self._session = session
 
-        self.cases = SqlAlchemyCaseRepository(session)
+        self.cases = SqlAlchemyCaseRepository(session, workspace_id)
         self.case_events = SqlAlchemyCaseEventRepository(session)
 
     def commit(self) -> None:

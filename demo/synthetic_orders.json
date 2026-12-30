@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "provenance": "Author-created fictional order records for a private portfolio demo; no real account or customer data",
+  "workspace_id": "demo",
+  "orders": [
+    {"reference": "SYN-1001", "status": "processing", "last_event": "Order created in the synthetic fixture"},
+    {"reference": "SYN-1002", "status": "delivered", "last_event": "Synthetic delivery event recorded"}
+  ]
+}

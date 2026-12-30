@@ -36,6 +36,9 @@ class ResponsePolicy:
 
     ALWAYS_ESCALATE_INTENTS = {
         "delivered_not_received",
+        "account_or_access",
+        "payment_or_charge",
+        "return_or_refund",
     }
 
     def decide(
@@ -44,6 +47,7 @@ class ResponsePolicy:
         intent: str,
         confidence: float,
         retrieval_similarities: list[float],
+        has_approved_policy: bool = False,
     ) -> ResponsePolicyDecision:
         """
         Select the safest response-generation strategy.
@@ -58,7 +62,7 @@ class ResponsePolicy:
                 ),
             )
 
-        if not retrieval_similarities:
+        if not retrieval_similarities and not has_approved_policy:
             return ResponsePolicyDecision(
                 mode=self.ESCALATE,
                 reason=(
@@ -67,9 +71,9 @@ class ResponsePolicy:
                 ),
             )
 
-        top_similarity = max(retrieval_similarities)
+        top_similarity = max(retrieval_similarities, default=0.0)
 
-        if top_similarity < self.MIN_RETRIEVAL_SIMILARITY:
+        if not has_approved_policy and top_similarity < self.MIN_RETRIEVAL_SIMILARITY:
             return ResponsePolicyDecision(
                 mode=self.ESCALATE,
                 reason=(

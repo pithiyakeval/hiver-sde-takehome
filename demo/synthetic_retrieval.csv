@@ -1,0 +1,17 @@
+conversation_id,customer_text,amazonhelp_text
+demo-001,Where can I see the latest status of my fictional order?,Please check the order details page for the latest tracking status.
+demo-002,My sample package is running late. What should I do?,Please review the most recent tracking update and contact support if the delay continues.
+demo-003,The demo tracking page says delivered but I did not get the package.,A support specialist can help investigate a delivery marked as complete.
+demo-004,I need to return the sample headphones.,Please review the return options shown in your order details.
+demo-005,When should the refund for my test return appear?,A support specialist can review the return and refund timeline for your account.
+demo-006,My fictional order shows a duplicate charge.,A billing specialist can review the transaction details securely.
+demo-007,I cannot sign in to my sample account.,Please use the account recovery flow or contact support for secure assistance.
+demo-008,The example speaker arrived with a damaged box.,A support specialist can review your replacement or return options.
+demo-009,One item is missing from my sample delivery.,A support specialist can check the shipment details for the missing item.
+demo-010,The wrong product was in my example package.,Please contact support with the order details so the item can be reviewed.
+demo-011,My example device will not turn on.,Please review the device setup guide and contact support if the issue continues.
+demo-012,I have a question about the benefits of my sample membership.,You can review your membership details in account settings.
+demo-013,I already contacted support about this fictional order and need an update.,A support specialist can review the previous conversation and provide a follow up.
+demo-014,My test order was promised for today and is not here.,Please review the latest delivery estimate and contact support about the missed promise.
+demo-015,How do I check the tracking status for my example parcel?,The latest tracking status is available in your order details.
+demo-016,My sample delivery is late and the tracking has not changed.,Please check the latest tracking information and ask support to review the delay.

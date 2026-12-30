@@ -1,0 +1,58 @@
+# Synthetic portfolio preview only. Free instances have cold starts and an expiring database.
+services:
+  - type: web
+    name: hiver-portfolio-api
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /health/ready
+    # Free web services do not support preDeployCommand. The single demo
+    # instance runs idempotent migrations before accepting HTTP traffic.
+    dockerCommand: sh -c 'alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --proxy-headers'
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEMO_MODE
+        value: 'true'
+      - key: MODEL_PROVIDER
+        value: ollama
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hiver-portfolio-db
+          property: connectionString
+      - key: API_KEY
+        generateValue: true
+      - key: OPERATOR_KEYS_JSON
+        sync: false
+  - type: web
+    name: hiver-portfolio-ui
+    runtime: docker
+    region: singapore
+    plan: free
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /
+    envVars:
+      - key: API_BASE_URL
+        # Free web services cannot receive private-network traffic.
+        # Set this to the API's public https://...onrender.com URL at creation.
+        sync: false
+      - key: API_KEY
+        fromService:
+          name: hiver-portfolio-api
+          type: web
+          envVarKey: API_KEY
+      - key: OPERATOR_AUTH_REQUIRED
+        value: 'true'
+      - key: SESSION_SECRET
+        generateValue: true
+databases:
+  - name: hiver-portfolio-db
+    region: singapore
+    plan: free
+    ipAllowList: []

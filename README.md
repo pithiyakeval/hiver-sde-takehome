@@ -2,15 +2,23 @@
 
 Evaluation-driven AI customer-support agent built on the **Customer Support on Twitter** dataset.
 
+For the current pre-deployment review, see [the production audit](docs/PRODUCTION_READINESS_AUDIT.md), [implementation report](docs/IMPLEMENTATION_REPORT.md), and [Render runbook](docs/RENDER_RELEASE_RUNBOOK.md). The cloud Blueprint is a proposed **synthetic portfolio demo**; it has not been deployed. Live-model qualification needs an approved corpus and endpoint.
+
+The Next.js operator workspace is in [`frontend/`](frontend/). It presents a chat analysis flow, case inbox, agent evidence, timing, and audit history. The API key stays on the Next.js server. See [`frontend/README.md`](frontend/README.md) for local setup.
+
+For a local synthetic workflow, build the UI once (`cd frontend`, `npm ci`, `npm run build`), then run `python scripts/start_local_demo.py` from the repository root and open `http://localhost:3000`. It migrates an ignored local database, then starts the API and UI with matching settings. Replies come from approved fictional policy, so no private corpus or Ollama is needed. Add `--model ministral-3:3b` to draft replies with a local Ollama model.
+
+To review the agent by hand, follow the [manual test script](docs/MANUAL_TEST_SCRIPT.md). Current results and open gates are in the [release report](docs/AGENTIC_RELEASE_REPORT.md).
+
 The system:
 
 - classifies customer messages into support intents
 - retrieves similar historical AmazonHelp interactions
-- drafts a grounded customer-facing response
-- decides whether to auto-handle or escalate
+- drafts a proposed response using retrieved historical context
+- decides whether to queue a draft for operator approval or escalate
 - persists cases and audit history through a FastAPI service
 
-Built with **Python, FastAPI, Ollama, Ministral 3B, TF-IDF, SQLAlchemy and SQLite**.
+Built with **Python, FastAPI, Ollama or an optional OpenAI-compatible provider, TF-IDF, SQLAlchemy, SQLite for local work, PostgreSQL for the proposed cloud setup, and Next.js**.
 
 ---
 

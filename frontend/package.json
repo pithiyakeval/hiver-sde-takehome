@@ -1,0 +1,27 @@
+{
+  "name": "hiver-support-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/prepare-standalone.mjs",
+    "start": "node .next/standalone/server.js",
+    "lint": "tsc --noEmit",
+    "test:integration": "node --test tests/*.test.mjs",
+    "test:live": "node scripts/live_stack.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "^5.9.0"
+  }
+}

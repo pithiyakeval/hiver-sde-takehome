@@ -1,11 +1,14 @@
 import json
+import os
 import re
 from typing import Any
 
 import ollama
 
+from src.generation.config import client_host
 from src.intents.classifier import IntentClassifier
 from src.intents.models import IntentPrediction
+from src.generation.errors import ProviderError
 
 
 MODEL_NAME = "ministral-3:3b"
@@ -184,7 +187,7 @@ class LLMIntentClassifier:
         self.fallback_threshold = fallback_threshold
 
         self.client = client or ollama.Client(
-            host=OLLAMA_HOST,
+            host=client_host(os.getenv("OLLAMA_HOST", OLLAMA_HOST)),
         )
 
         # Fit the fast classifier once when the service starts.
@@ -228,7 +231,10 @@ class LLMIntentClassifier:
         # 3. LLM fallback
         # ----------------------------------------------------------
 
-        return self._predict_with_llm(text)
+        try:
+            return self._predict_with_llm(text)
+        except ProviderError:
+            return IntentPrediction(intent="other_or_unclear", confidence=0.0, reason="Model unavailable; human classification required.")
 
     def _predict_with_llm(
         self,

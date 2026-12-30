@@ -1,6 +1,14 @@
 from src.escalation.policy import EscalationPolicy
 
 
+def test_sensitive_intents_escalate_even_with_strong_retrieval():
+    policy = EscalationPolicy()
+    for intent in ("account_or_access", "payment_or_charge", "return_or_refund"):
+        result = policy.decide(intent, 0.99, [0.99], "My sample account needs help")
+        assert result.should_escalate is True
+        assert result.reason_code == "sensitive_intent"
+
+
 def test_unclear_intent_escalates():
     policy = EscalationPolicy()
 

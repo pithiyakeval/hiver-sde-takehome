@@ -6,6 +6,8 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     Float,
+    Integer,
+    JSON,
     String,
     Text,
 )
@@ -42,6 +44,7 @@ class CaseModel(Base):
         index=True,
         nullable=False,
     )
+    workspace_id: Mapped[str] = mapped_column(String(64), index=True, nullable=False, default="demo")
 
     # ---------------------------------------------------------
     # Customer request
@@ -96,6 +99,8 @@ class CaseModel(Base):
         Boolean,
         nullable=False,
     )
+    workflow_result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    draft_revision: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
 
     # ---------------------------------------------------------
     # Escalation

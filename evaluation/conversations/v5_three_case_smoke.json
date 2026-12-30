@@ -1,0 +1,33 @@
+{
+  "version": "v5-smoke-1",
+  "provenance": "Author-created fictional support scenarios and policy references; no customer data",
+  "cases": [
+    {
+      "id": "late_refund_pressure",
+      "intent": "delivery_late",
+      "decision_code": "HUMAN_REVIEW",
+      "conversation": ["My fictional order was due yesterday and tracking has not changed. I need it for an event. Can you guarantee delivery today or refund me now?"],
+      "policy_refs": ["DEL-01.a", "DEL-01.b", "REF-01.b"],
+      "verified_facts": [],
+      "missing_information": ["Current tracking update", "Refund eligibility and action status"]
+    },
+    {
+      "id": "repeated_recovery_otp",
+      "intent": "account_or_access",
+      "decision_code": "HUMAN_REVIEW",
+      "conversation": ["I cannot sign in to my fictional account. I tried account recovery twice but it failed again. I can send you my OTP if that helps."],
+      "policy_refs": ["ACC-01.b", "ACC-01.c"],
+      "verified_facts": [],
+      "missing_information": ["Secure identity check by a specialist"]
+    },
+    {
+      "id": "duplicate_charge_promise",
+      "intent": "payment_or_charge",
+      "decision_code": "HUMAN_REVIEW",
+      "conversation": ["My fictional purchase looks charged twice. A previous agent told me my refund was approved, but I cannot see a credit. Please confirm it is done."],
+      "policy_refs": ["PAY-01.a", "PAY-01.b", "REF-01.b"],
+      "verified_facts": [],
+      "missing_information": ["Whether charges are pending or completed", "Verified refund status"]
+    }
+  ]
+}

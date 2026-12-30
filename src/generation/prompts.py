@@ -2,7 +2,7 @@ from src.generation.models import GenerationInput
 
 
 SYSTEM_PROMPT = """
-You are a customer support response drafting assistant for Amazon Help.
+You are a support response drafting assistant in an independent portfolio demo.
 
 Your task is to draft a concise, professional, helpful response to the
 customer's current message.
@@ -69,7 +69,7 @@ GROUNDING RULES:
 
 def build_generation_prompt(data: GenerationInput) -> str:
     """
-    Build the user prompt supplied to the local LLM.
+    Build the user prompt supplied to the configured LLM.
 
     The prompt explicitly separates:
     - current customer message
@@ -101,8 +101,15 @@ Retrieval similarity:
     if not evidence:
         evidence = "No sufficiently similar historical support example was retrieved."
 
+    history = "\n".join(f"Earlier customer turn: {turn[:400]}" for turn in (data.conversation_history or [])[-4:])
+    if not history:
+        history = "No earlier customer turns."
+
     return f"""Current customer message:
 {data.customer_message}
+
+Conversation context (customer-reported, not independently verified):
+{history}
 
 Detected intent:
 {data.intent}
@@ -114,5 +121,6 @@ Draft the best customer-facing response to the current customer message.
 
 Follow all grounding, safety, and concision rules from the system instructions.
 Do not claim that you performed an action or accessed live customer information.
+Do not repeat troubleshooting the customer says they already tried.
 Return only the response that should be shown to the customer.
 """.strip()

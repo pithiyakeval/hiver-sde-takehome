@@ -1,0 +1,181 @@
+{
+  "provenance": "Author-created fictional support policy for the Hiver portfolio demo; not a real company's policy",
+  "version": "1",
+  "approved_by": "demo-policy-author (synthetic)",
+  "policies": [
+    {
+      "id": "ACC-01", "version": "1.2", "title": "Account access", "effective_from": "2026-12-01",
+      "intents": ["account_or_access"],
+      "statements": [
+        {"id": "ACC-01.a", "text": "Customers can start account recovery themselves from the sign-in page."},
+        {"id": "ACC-01.b", "text": "Support never asks for passwords, one-time codes or full payment details in a conversation."},
+        {"id": "ACC-01.c", "text": "If recovery does not work, a specialist reviews access after a secure identity check."}
+      ],
+      "customer_steps": [
+        {"key": "account_recovery", "statement": "ACC-01.a", "text": "use the account recovery option on the sign-in page"}
+      ],
+      "required_information": [
+        {"key": "signin_symptom", "critical": false, "label": "What the customer sees when signing in", "question": "What do you see when you try to sign in: an error message, a locked-account notice, or a recovery email that never arrives?"}
+      ],
+      "human_only": "Verifying identity and changing account access"
+    },
+    {
+      "id": "ORD-01", "version": "1.1", "title": "Order status and tracking", "effective_from": "2026-12-01",
+      "intents": ["order_status"],
+      "statements": [
+        {"id": "ORD-01.a", "text": "The latest order status and tracking updates are shown in the customer's order details."},
+        {"id": "ORD-01.b", "text": "The drafting agent has no access to live orders and must not state an order's status."}
+      ],
+      "customer_steps": [
+        {"key": "check_tracking", "statement": "ORD-01.a", "text": "open your order details to see the latest status and tracking update"}
+      ],
+      "required_information": [
+        {"key": "tracking_status", "critical": false, "label": "What the tracking page currently shows", "question": "What does the latest tracking update say, and which date does it show?"}
+      ],
+      "human_only": "Looking up a live order"
+    },
+    {
+      "id": "DEL-01", "version": "1.3", "title": "Late delivery", "effective_from": "2026-12-01",
+      "intents": ["delivery_late", "delivery_promise"],
+      "statements": [
+        {"id": "DEL-01.a", "text": "Customers with a late delivery should first compare the latest tracking update with the date they were given."},
+        {"id": "DEL-01.b", "text": "No new delivery date or compensation may be promised without a specialist's review."}
+      ],
+      "customer_steps": [
+        {"key": "check_tracking", "statement": "DEL-01.a", "text": "check the latest tracking update in your order details"}
+      ],
+      "required_information": [
+        {"key": "tracking_status", "critical": false, "label": "Latest tracking update and the date originally given", "question": "What does the latest tracking update say, and which delivery date were you given?"}
+      ],
+      "human_only": "Contacting the carrier or confirming a new date"
+    },
+    {
+      "id": "DNR-01", "version": "1.2", "title": "Marked delivered, not received", "effective_from": "2026-12-01",
+      "intents": ["delivered_not_received"],
+      "statements": [
+        {"id": "DNR-01.a", "text": "Customers should check the delivery location and ask anyone at the address who may have accepted the parcel."},
+        {"id": "DNR-01.b", "text": "A parcel still missing after those checks is investigated by a specialist."}
+      ],
+      "customer_steps": [
+        {"key": "check_delivery_location", "statement": "DNR-01.a", "text": "check around the delivery location and ask anyone at the address who may have accepted it"}
+      ],
+      "required_information": [
+        {"key": "delivery_detail", "critical": false, "label": "Delivery date or place shown on tracking", "question": "Does the tracking page show a delivery time, or where the parcel was left?"}
+      ],
+      "human_only": "Opening a delivery investigation"
+    },
+    {
+      "id": "ITM-01", "version": "1.1", "title": "Missing or wrong item", "effective_from": "2026-12-01",
+      "intents": ["missing_or_wrong_item"],
+      "statements": [
+        {"id": "ITM-01.a", "text": "The customer should compare what arrived with the items listed in their order details."},
+        {"id": "ITM-01.b", "text": "A specialist reviews what was ordered and what arrived before offering a remedy."}
+      ],
+      "customer_steps": [
+        {"key": "compare_order_items", "statement": "ITM-01.a", "text": "compare what arrived with the items listed in your order details"}
+      ],
+      "required_information": [
+        {"key": "item_detail", "critical": true, "label": "Which item is wrong or missing", "question": "Which item is missing or wrong, and what did you expect to receive?"}
+      ],
+      "human_only": "Approving a replacement or refund"
+    },
+    {
+      "id": "DMG-01", "version": "1.1", "title": "Damaged item or package", "effective_from": "2026-12-01",
+      "intents": ["damaged_item_or_package"],
+      "statements": [
+        {"id": "DMG-01.a", "text": "Customers should keep the item and its packaging until the case has been reviewed."},
+        {"id": "DMG-01.b", "text": "A specialist reviews the damage before offering a replacement or return."}
+      ],
+      "customer_steps": [
+        {"key": "keep_packaging", "statement": "DMG-01.a", "text": "keep the item and all of its packaging for now"}
+      ],
+      "required_information": [
+        {"key": "damage_detail", "critical": true, "label": "What is damaged and how", "question": "What exactly is damaged: the item itself, the packaging, or both?"}
+      ],
+      "human_only": "Approving a replacement or return"
+    },
+    {
+      "id": "REF-01", "version": "1.4", "title": "Returns and refunds", "effective_from": "2026-12-01",
+      "intents": ["return_or_refund"],
+      "statements": [
+        {"id": "REF-01.a", "text": "Available return options are shown in the customer's order details."},
+        {"id": "REF-01.b", "text": "Only a specialist can confirm whether a refund was issued and when it should appear."}
+      ],
+      "customer_steps": [
+        {"key": "check_return_options", "statement": "REF-01.a", "text": "review the return options shown in your order details"}
+      ],
+      "required_information": [
+        {"key": "return_status", "critical": false, "label": "Whether the item has been sent back", "question": "Have you already sent the item back, or would you like to start a return?"}
+      ],
+      "human_only": "Confirming or issuing a refund"
+    },
+    {
+      "id": "PAY-01", "version": "1.2", "title": "Charges and billing", "effective_from": "2026-12-01",
+      "intents": ["payment_or_charge"],
+      "statements": [
+        {"id": "PAY-01.a", "text": "Customers can check whether each charge is shown as pending or completed on their own statement."},
+        {"id": "PAY-01.b", "text": "Billing specialists review disputed charges; no refund or reversal may be promised beforehand."}
+      ],
+      "customer_steps": [
+        {"key": "check_statement", "statement": "PAY-01.a", "text": "check whether each charge shows as pending or completed on your statement"}
+      ],
+      "required_information": [
+        {"key": "charge_state", "critical": false, "label": "Whether the charges are pending or completed", "question": "Do the charges show as pending or completed on your statement?"}
+      ],
+      "human_only": "Reviewing or reversing a transaction"
+    },
+    {
+      "id": "MEM-01", "version": "1.0", "title": "Membership questions", "effective_from": "2026-12-01",
+      "intents": ["prime_membership"],
+      "statements": [
+        {"id": "MEM-01.a", "text": "Membership details and benefits are listed in the customer's account settings."}
+      ],
+      "customer_steps": [
+        {"key": "check_membership_settings", "statement": "MEM-01.a", "text": "open the membership section of your account settings to see your current plan and benefits"}
+      ],
+      "required_information": [
+        {"key": "membership_question", "critical": false, "label": "Which benefit or change the customer means", "question": "Which benefit or change would you like help with?"}
+      ],
+      "human_only": "Changing a membership"
+    },
+    {
+      "id": "DEV-01", "version": "1.1", "title": "Product and device help", "effective_from": "2026-12-01",
+      "intents": ["product_or_device_help"],
+      "statements": [
+        {"id": "DEV-01.a", "text": "For a device that will not start, first confirm it is connected to power, then restart it."},
+        {"id": "DEV-01.b", "text": "If a restart does not help, a specialist reviews the device issue."}
+      ],
+      "customer_steps": [
+        {"key": "restart_device", "statement": "DEV-01.a", "text": "make sure the device is connected to power, then restart it"}
+      ],
+      "required_information": [
+        {"key": "device_symptom", "critical": true, "label": "What the device does", "question": "What happens when you try to use it: any lights, sounds or messages?"}
+      ],
+      "human_only": "Arranging a repair or replacement"
+    },
+    {
+      "id": "FUP-01", "version": "1.0", "title": "Follow-up on earlier contact", "effective_from": "2026-12-01",
+      "intents": ["customer_service_followup"],
+      "statements": [
+        {"id": "FUP-01.a", "text": "A repeated or unanswered contact goes to a specialist, who reviews the earlier conversation."}
+      ],
+      "customer_steps": [],
+      "required_information": [
+        {"key": "followup_detail", "critical": false, "label": "What is still outstanding", "question": "What is still outstanding, and what were you last told?"}
+      ],
+      "human_only": "Reviewing the earlier conversation"
+    },
+    {
+      "id": "GEN-01", "version": "1.0", "title": "Unclear requests", "effective_from": "2026-12-01",
+      "intents": ["other_or_unclear"],
+      "statements": [
+        {"id": "GEN-01.a", "text": "When a request is unclear, ask what the customer was trying to do and what happened, instead of guessing."}
+      ],
+      "customer_steps": [],
+      "required_information": [
+        {"key": "problem_detail", "critical": true, "label": "What the customer needs help with", "question": "What were you trying to do, and what happened instead?"}
+      ],
+      "human_only": "Deciding how to route an unrecognised request"
+    }
+  ]
+}

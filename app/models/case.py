@@ -22,3 +22,5 @@ class SupportCase:
     created_at: datetime
     updated_at: datetime
     agent_result: AgentResult
+    workspace_id: str = "demo"
+    draft_revision: int = 1

@@ -35,28 +35,28 @@ def upgrade() -> None:
         UPDATE support_cases
         SET escalation_reason_code =
             CASE
-                WHEN should_escalate = 1
+                WHEN should_escalate
                     AND escalation_reason LIKE 'Customer request could not be mapped%'
                     THEN 'other_unclear'
-                WHEN should_escalate = 1
+                WHEN should_escalate
                     AND escalation_reason LIKE 'Intent classification confidence%'
                     THEN 'low_confidence'
-                WHEN should_escalate = 1
+                WHEN should_escalate
                     AND escalation_reason LIKE 'No historical resolution evidence%'
                     THEN 'no_retrieval_evidence'
-                WHEN should_escalate = 1
+                WHEN should_escalate
                     AND escalation_reason LIKE 'Retrieved historical examples%'
                     THEN 'low_retrieval_similarity'
-                WHEN should_escalate = 1
+                WHEN should_escalate
                     AND escalation_reason LIKE 'Financial or security-sensitive%'
                     THEN 'financial_security_risk'
-                WHEN should_escalate = 1
+                WHEN should_escalate
                     AND escalation_reason LIKE 'Customer reports a delivery marked%'
                     THEN 'delivered_not_received'
-                WHEN should_escalate = 1
+                WHEN should_escalate
                     AND escalation_reason LIKE 'Customer reports a repeated%'
                     THEN 'repeated_unresolved'
-                WHEN should_escalate = 1
+                WHEN should_escalate
                     AND escalation_reason LIKE 'Refund issue is described%'
                     THEN 'long_pending_refund'
                 ELSE 'auto_handled'
@@ -65,9 +65,10 @@ def upgrade() -> None:
         """
     )
 
-    # Existing rows have now been backfilled.
-    # Keep the column nullable for this migration because SQLite has
-    # limitations around altering an existing column to NOT NULL.
+    # Existing rows have now been backfilled. Batch mode supports SQLite
+    # while a PostgreSQL deployment uses ALTER COLUMN directly.
+    with op.batch_alter_table("support_cases") as batch_op:
+        batch_op.alter_column("escalation_reason_code", existing_type=sa.String(length=64), nullable=False)
 
 
 def downgrade() -> None:

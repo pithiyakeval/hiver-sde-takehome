@@ -71,3 +71,11 @@ def test_retriever_handles_different_top_k_values(retriever):
         results = retriever.search(query, top_k=top_k)
 
         assert len(results) == top_k
+
+
+def test_exact_synthetic_account_match_is_bounded(monkeypatch):
+    monkeypatch.setenv("RETRIEVAL_DATA_PATH", "demo/synthetic_retrieval.csv")
+    synthetic = TfidfRetriever("demo/synthetic_retrieval.csv")
+    results = synthetic.search("I cannot sign in to my sample account.", top_k=3)
+    assert results.iloc[0]["similarity"] == 1.0
+    assert results["similarity"].between(0.0, 1.0).all()

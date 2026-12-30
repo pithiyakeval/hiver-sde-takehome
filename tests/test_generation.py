@@ -27,7 +27,7 @@ def test_generation_returns_grounded_response():
     assert result.draft_response == (
         "Thanks for reaching out. We’re happy to help with your order."
     )
-    assert result.grounded is True
+    assert result.grounded is False  # Historical similarity does not validate current-case claims.
     assert result.model == "MockLLMProvider"
 
 

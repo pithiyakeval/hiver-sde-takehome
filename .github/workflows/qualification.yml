@@ -1,0 +1,69 @@
+name: Qualification
+on:
+  pull_request:
+  push:
+    branches: [feature/production-readiness, feature/v5-agent-intelligence]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: support
+          POSTGRES_USER: support
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U support -d support"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt pytest pyyaml
+      - run: python -m compileall -q app src migrations scripts
+      - run: python -m pytest -q
+      - run: python scripts/build_synthetic_corpus.py --check
+      - run: python scripts/verify_migrations.py
+      - run: alembic upgrade head
+        env:
+          DATABASE_URL: postgresql+psycopg://support:ci-only-password@localhost:5432/support
+      - run: alembic check
+        env:
+          DATABASE_URL: postgresql+psycopg://support:ci-only-password@localhost:5432/support
+      - run: python -c "import yaml; yaml.safe_load(open('render.yaml', encoding='utf-8'))"
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run lint
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npm run test:integration
+        working-directory: frontend
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t hiver-api:ci .
+      - run: docker build -t hiver-ui:ci ./frontend
+      - uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: hiver-api:ci
+          severity: CRITICAL
+          exit-code: '1'
+      - uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: hiver-ui:ci
+          severity: CRITICAL
+          exit-code: '1'
