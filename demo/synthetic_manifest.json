@@ -3,7 +3,7 @@
   "version": "2",
   "provenance": "Author-created fictional support examples for the Hiver portfolio demo; no real customer data",
   "source": "demo/synthetic_cases.json",
-  "source_sha256": "cce4ccbc399b9973e0cb2eb893c4d14a6d97130e83a124b272d7e6293861a688",
+  "source_sha256": "d1fef1f2b04b6b1ba4452837439c34ac2789db251f48eda90faad5223cd94234",
   "output": "demo/synthetic_retrieval.csv",
   "output_sha256": "61525bdf15bac21b3f17251b8c276dbc4fad0081c18e52047ff260a0445afc1a",
   "row_count": 16,

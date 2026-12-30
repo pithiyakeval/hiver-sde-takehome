@@ -20,7 +20,9 @@ def digest(data: bytes) -> str:
 
 
 def build() -> tuple[bytes, bytes]:
-    source = SOURCE.read_bytes()
+    # Git checks out JSON with platform-specific line endings on some machines.
+    # Hash canonical LF bytes so the committed manifest verifies on Linux too.
+    source = SOURCE.read_bytes().replace(b"\r\n", b"\n")
     payload = json.loads(source)
     if payload.get("version") != "2" or "fictional" not in payload.get("provenance", "").lower():
         raise ValueError("Synthetic provenance/version is missing")
