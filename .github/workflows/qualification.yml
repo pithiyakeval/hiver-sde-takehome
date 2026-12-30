@@ -67,3 +67,11 @@ jobs:
           image-ref: hiver-ui:ci
           severity: CRITICAL
           exit-code: '1'
+  containers_arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t hiver-api:arm64 .
+      - run: docker build -t hiver-ui:arm64 ./frontend
+      - run: test "$(docker image inspect hiver-api:arm64 --format '{{.Architecture}}')" = arm64
+      - run: test "$(docker image inspect hiver-ui:arm64 --format '{{.Architecture}}')" = arm64
