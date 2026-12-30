@@ -1,5 +1,7 @@
 # AWS deployment plan
 
+This earlier ECS sketch is superseded by [EC2_DEMO_RELEASE.md](EC2_DEMO_RELEASE.md) for the approved low-cost synthetic portfolio direction. No AWS deployment has been made.
+
 The API is packaged as a single container for ECS Fargate. Use an Application Load Balancer with HTTPS, an RDS PostgreSQL instance in private subnets, and Secrets Manager for `DATABASE_URL` and `API_KEY`. Keep the ECS task in private subnets with outbound access to its Ollama service. Do not expose Ollama or RDS publicly.
 
 The Next.js interface in `frontend/` is a second ECS service. Build its image from `frontend/Dockerfile`, set `API_BASE_URL` to the API's private service URL, and inject `API_KEY` from Secrets Manager. Expose only the Next.js service through the public load balancer. Protect it with an identity aware access layer because its server routes can analyze and change cases. Keep the FastAPI target private.

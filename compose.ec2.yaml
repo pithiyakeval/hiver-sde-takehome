@@ -1,0 +1,83 @@
+# Single-host, synthetic-only EC2 preview. Keep .env.ec2 on the instance only.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hiver
+      POSTGRES_USER: hiver
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hiver -d hiver"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  migrate:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://hiver:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/hiver
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      DEMO_MODE: "true"
+      MODEL_PROVIDER: ollama
+      DATABASE_URL: postgresql+psycopg://hiver:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/hiver
+      API_KEY: ${API_KEY:?set API_KEY}
+      OPERATOR_KEYS_JSON: ${OPERATOR_KEYS_JSON:?set OPERATOR_KEYS_JSON}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+
+  ui:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: http://api:8000
+      API_KEY: ${API_KEY:?set API_KEY}
+      OPERATOR_AUTH_REQUIRED: "true"
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      HIVER_DOMAIN: ${HIVER_DOMAIN:?set HIVER_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      ui:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
